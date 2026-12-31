@@ -105,22 +105,12 @@ class cgpm:
                     y_train_pred = est_gp.predict(X_train)
                     y_val_pred = est_gp.predict(X_val)
 
-                    train_mask = np.isfinite(y_train_pred)
-                    val_mask = np.isfinite(y_val_pred)
+                    if not np.isfinite(y_train_pred).all() or not np.isfinite(y_val_pred).all():
+                        raise ValueError("Non-finite predictions")
 
-                    if not np.all(train_mask):
-                        print(f"Model {model_id} has {np.sum(~train_mask)} NAN on the training set，which has been removed")
-                    if not np.all(val_mask):
-                        print(f"Model {model_id} has {np.sum(~val_mask)} NAN on the testing set，which has been removed")
-
-                    y_train_clean = y_train[train_mask]
-                    y_train_pred_clean = y_train_pred[train_mask]
-                    y_val_clean = y_val[val_mask]
-                    y_val_pred_clean = y_val_pred[val_mask]
-
-                    train_mae = mean_absolute_error(y_train_clean, y_train_pred_clean)
-                    test_mae = mean_absolute_error(y_val_clean, y_val_pred_clean)
-                    fitness = mean_squared_error(y_val_clean, y_val_pred_clean)
+                    train_mae = mean_absolute_error(y_train, y_train_pred)
+                    test_mae = mean_absolute_error(y_val, y_val_pred)
+                    fitness = mean_squared_error(y_val, y_val_pred)
 
                     program = est_gp._program
                     complexity = program.length_
@@ -138,7 +128,8 @@ class cgpm:
                         runtime,
                         complexity,
                         computational_cost,
-                        fitness
+                        fitness,
+                        str(program)
                     ])
 
                 except Exception as e:
@@ -147,10 +138,10 @@ class cgpm:
                         model_id,
                         '+'.join([f.name if hasattr(f, "name") else f for f in fset]),
                         input_name,
-                        np.nan, np.nan, np.nan, np.nan, np.nan, np.nan, np.nan
+                        np.nan, np.nan, np.nan, np.nan, np.nan, np.nan, np.nan, ""
                     ])
 
-        columns = ["ID", "primitive set", "inputs", "MAE train", "MAE test", "length", "runtime", "complexity", "costs", "fitness"]
+        columns = ["ID", "primitive set", "inputs", "MAE train", "MAE test", "length", "runtime", "complexity", "costs", "fitness", "expression"]
         results_df = pd.DataFrame(results, columns=columns)
         results_df.to_csv("gp_comparison_summary.csv", index=False)
         print("\n Regression completed to save the result in gp_comparison_summary.csv")
