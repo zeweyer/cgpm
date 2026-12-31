@@ -38,7 +38,8 @@ class cgpm:
         self.population_size = population_size
 
     def _create_smoothing_function(self):
-        def smoothing_func(r, rin=3.0, rout=5.0):
+        def smoothing_func(r):
+            rin, rout = 3.0, 5.0
             r_clipped = np.clip(r, rin, rout)
             t = (r_clipped - rin) / (rout - rin)
             return 2 * t**3 - 3 * t**2 + 1

@@ -1,5 +1,5 @@
-pandas
-gplearn
-scikit-learn
-joblib
-numpy
+pandas==3.1.2
+gplearn==0.4.3
+scikit-learn==1.10.0
+joblib==1.6.0
+numpy==2.6.0
