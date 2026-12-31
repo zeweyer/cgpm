@@ -64,6 +64,14 @@ Benchmark results are saved to `gp_comparison_summary.csv`. Trained models are s
 
 The framework is intended for force-expression discovery and model comparison. Discovered expressions require further physical validation before use in coarse-grained molecular simulations.
 
+### Liquid Methanol
+
+Among the twelve configurations evaluated for liquid methanol, Model 4 achieved both the lowest validation MAE (0.6412) and the shortest expression (38 nodes). The model uses intermolecular distance as its sole input.
+
+![Validation error versus expression complexity](results/Accuracy_Complexity.png)
+
+The original benchmark results are available in [gp_comparison_summary.csv](results/gp_comparison_summary.csv).
+
 ## License
 
 Released under the [GNU Lesser General Public License v2.1](LICENSE).
